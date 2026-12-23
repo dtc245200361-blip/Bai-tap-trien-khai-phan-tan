@@ -10,6 +10,10 @@ public sealed class Shipment
     public required string Destination { get; set; }
     public required string CurrentLocation { get; set; }
     public required string Status { get; set; }
+    public int? SenderUserId { get; set; }
+    public UserAccount? SenderUser { get; set; }
+    public int? RecipientUserId { get; set; }
+    public UserAccount? RecipientUser { get; set; }
     public DateTimeOffset CreatedAt { get; set; }
     public DateTimeOffset UpdatedAt { get; set; }
     public List<ShipmentHistory> History { get; set; } = [];

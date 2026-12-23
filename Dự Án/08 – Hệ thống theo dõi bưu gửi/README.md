@@ -16,6 +16,8 @@ Operator (requests.http) -> Tracking API -> SQLite
 
 - Tao buu gui, sinh ma `PKG-...` va ghi su kien `Created`.
 - Cap nhat trang thai/vi tri va luu lich su.
+- Giao dien web responsive de quan ly bưu gui, tai khoan va vai tro.
+- Dang nhap bang cookie bao mat; admin quan ly tai khoan, manager cap nhat van don, sender tao va theo doi van don cua minh, recipient theo doi van don duoc gui den.
 - Tra cuu trang thai hien tai va toan bo lich su.
 - Phat su kien qua transactional outbox den RabbitMQ, tu dong thu lai khi broker tam thoi khong san sang.
 - Notification Service gui su kien den cac customer dang theo doi ma buu gui qua SignalR.
@@ -31,6 +33,7 @@ docker compose up --build
 
 Dia chi:
 
+- Web dashboard: <http://localhost:5080>
 - Tracking API: <http://localhost:5080>
 - Notification Service/SignalR: <http://localhost:5081/hubs/notifications>
 - RabbitMQ management: <http://localhost:15672> (`tracking` / `tracking-local`)
@@ -60,6 +63,7 @@ dotnet run --project src/Notification.Service --urls http://localhost:5081
 ```
 
 Database mac dinh tao tai `src/Tracking.Api/tracking.db`; co the override `ConnectionStrings__Tracking`.
+Mo <http://localhost:5080> lan dau de tao tai khoan Admin. Admin co the tao cac tai khoan Sender, Recipient, Manager va Admin; mat khau moi toi thieu 12 ky tu. API quan ly yeu cau dang nhap va token CSRF; tai khoan bi khoa hoac doi vai tro se can dang nhap lai.
 
 ## API
 
@@ -71,7 +75,7 @@ Database mac dinh tao tai `src/Tracking.Api/tracking.db`; co the override `Conne
 | `GET` | `/shipments/{trackingCode}/history` | Lay lich su theo thoi gian |
 | `GET` | `/health` | Health check |
 
-`occurredAt` neu bo trong se duoc server gan thoi diem UTC hien tai. Request mau day du nam trong `requests.http`.
+`/api/auth/login`, `/api/auth/me`, `/api/auth/logout`, `/api/admin/users` va `/api/shipments` duoc dung boi giao dien web. Cac endpoint quan ly van don yeu cau dang nhap; Admin/Manager xem va cap nhat tat ca, Sender/Recipient chi xem van don co lien ket tai khoan tuong ung. `occurredAt` neu bo trong se duoc server gan thoi diem UTC hien tai.
 
 ## SignalR
 
